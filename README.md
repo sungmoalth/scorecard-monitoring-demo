@@ -39,7 +39,7 @@ a random holdout (baseline) versus groups by education level.
 
 ```bash
 pip install pandas numpy scikit-learn scipy jupyter
-jupyter notebook scorecard_demo.ipynb
+jupyter notebook scorecard_demo.ipynb .
 
 ## Example results
 | Group | n | Bad rate | Score PSI | KS | AUROC |
