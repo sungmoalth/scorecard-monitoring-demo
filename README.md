@@ -40,3 +40,17 @@ a random holdout (baseline) versus groups by education level.
 ```bash
 pip install pandas numpy scikit-learn scipy jupyter
 jupyter notebook scorecard_demo.ipynb
+
+## Example results
+| Group | n | Bad rate | Score PSI | KS | AUROC |
+| --- | --- | --- | --- | --- | --- |
+| Random holdout | 15,000 | 22.4% | ~0.00 | 0.37 | 0.72 |
+| Graduate school | 5,363 | 19.6% | 0.10 | 0.36 | 0.70 |
+| University | 7,008 | 24.1% | 0.03 | 0.38 | 0.72 |
+| High school | 2,397 | 25.3% | 0.11 | 0.39 | 0.72 |
+
+## Limitations
+No true time-based monitoring window; education groups stand in for different populations.
+Toy logistic score for demo only — not a production scorecard.
+Public UCI data only; no employer data or policy rules.
+
