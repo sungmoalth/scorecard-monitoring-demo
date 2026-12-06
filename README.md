@@ -37,20 +37,44 @@ a random holdout (baseline) versus groups by education level.
 
 ## How to run
 
-```bash
-pip install pandas numpy scikit-learn scipy jupyter
-jupyter notebook scorecard_demo.ipynb .
+    pip install pandas numpy scikit-learn scipy jupyter
+    jupyter notebook scorecard_demo.ipynb
+
+Run all cells. Outputs: `variable_psi.csv`, `score_monitoring.csv`.
 
 ## Example results
+
 | Group | n | Bad rate | Score PSI | KS | AUROC |
-| --- | --- | --- | --- | --- | --- |
+|-------|------|----------|-----------|------|--------|
 | Random holdout | 15,000 | 22.4% | ~0.00 | 0.37 | 0.72 |
 | Graduate school | 5,363 | 19.6% | 0.10 | 0.36 | 0.70 |
 | University | 7,008 | 24.1% | 0.03 | 0.38 | 0.72 |
 | High school | 2,397 | 25.3% | 0.11 | 0.39 | 0.72 |
 
-## Limitations
-No true time-based monitoring window; education groups stand in for different populations.
-Toy logistic score for demo only — not a production scorecard.
-Public UCI data only; no employer data or policy rules.
+**Variable PSI (selected)**
 
+- High school × AGE ≈ **0.28** (above 0.25 — investigate)
+- Graduate school × LIMIT_BAL ≈ **0.17** (0.10–0.25 — worth a look)
+- University variables mostly below 0.10
+
+A PSI above 0.10 is a signal to look closer, not an automatic reason to drop the variable.
+
+## Limitations
+
+- No true time-based monitoring window; education groups stand in for different populations.
+- Toy logistic score for demo only — not a production scorecard.
+- Public UCI data only; no employer data or policy rules.
+
+## Files
+
+| File | Description |
+|------|-------------|
+| `scorecard_demo.ipynb` | Full workflow |
+| `variable_psi.csv` | PSI by variable × group |
+| `score_monitoring.csv` | Score PSI, KS, AUROC by group |
+
+## Skills demonstrated
+
+- Scorecard-style monitoring metrics: **PSI, KS, AUROC**  
+- Clear development vs monitor split and reproducible seed  
+- Honest limits when the data has no time dimension  
