@@ -16,7 +16,9 @@ The data has no origination date, so the six monthly columns are used as the tim
   Direction is ignored (AUROC = max(AUC, 1 - AUC)). For a 0/1 indicator, AUROC = 0.5 + KS / 2.
 - Baseline: a logistic-regression score on 8 variables, built on a random 50% sample and checked
   on the other 50% (n = 15,000): score PSI 0.001, KS 0.373, AUROC 0.716.
-
+- Ratio variables: utilization = bill amount / credit limit (reference: April);
+  repayment ratio = payment / previous month's bill, capped at 1, clients with a previous bill <= 0
+  excluded (reference: May; n = 25,292 to 26,825 per month).
 ## Findings
 **1. A PSI spike that turned out to be a data issue**
 Using raw PAY values, September (PAY_0) showed PSI 0.926 against April. Value `1` appears only
@@ -43,16 +45,22 @@ After switching to a consistent definition (2+ months overdue), September PSI fa
 | Aug | 0.041 | 0.110 |
 | Sep | 0.068 | 0.133 |
 
-**3. PSI above 0.1 does not mean the variable has lost its power**
-PAY_AMT crosses 0.1 in August, yet its discrimination does not fall.
+**3. Same PSI breach, different story**
+Both ratio variables cross PSI 0.1 in August, but their discrimination behaves differently.
 
-| Month | Apr | May | Jun | Jul | Aug | Sep |
+| Month | Utilization PSI | KS | AUROC | Repayment ratio PSI | KS | AUROC |
 |---|---|---|---|---|---|---|
-| KS | 0.126 | 0.121 | 0.133 | 0.136 | 0.146 | 0.152 |
-| AUROC | 0.584 | 0.581 | 0.589 | 0.597 | 0.605 | 0.611 |
+| Apr | 0.000 | 0.141 | 0.566 | | | |
+| May | 0.003 | 0.138 | 0.565 | 0.000 | 0.145 | 0.595 |
+| Jun | 0.022 | 0.139 | 0.566 | 0.026 | 0.146 | 0.592 |
+| Jul | 0.068 | 0.132 | 0.561 | 0.054 | 0.151 | 0.604 |
+| Aug | 0.105 | 0.125 | 0.559 | 0.143 | 0.144 | 0.606 |
+| Sep | 0.143 | 0.112 | 0.551 | 0.165 | 0.160 | 0.608 |
 
-The distribution moved but the ranking power held: a signal to look closer, not a reason to drop
-the variable.
+Utilization drifts and loses some discrimination (KS 0.141 to 0.112). The repayment ratio drifts
+but keeps its power (AUROC 0.595 to 0.608). The same PSI breach calls for different reactions:
+investigate the first, keep watching the second. The changes are small and no significance
+test was run.
 
 **4. Stable variables with little power**
 Development vs. random holdout (nothing should change, so PSI is about 0):
